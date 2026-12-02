@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf3e3">
+<title>Bài 1 · AI小语，你好！ · Tiếng Trung Thư Mẫn</title>
+<!-- Font Be Vietnam Pro (tiếng Việt + pinyin). Không có mạng thì tự dùng Segoe UI / system-ui (đủ dấu). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<!-- Be Vietnam Pro chưa có các nguyên âm pinyin ǎ ǐ ǒ ǔ ǖ ǘ ǚ ǜ: chỉ nạp đúng 16 ký tự này từ Noto Sans để pinyin đủ dấu -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap&text=%C7%8D%C7%8E%C7%8F%C7%90%C7%91%C7%92%C7%93%C7%94%C7%95%C7%96%C7%97%C7%98%C7%99%C7%9A%C7%9B%C7%9C">
+<!-- CSS: dùng chung cho cả khóa + riêng Bài 1 -->
+<link rel="stylesheet" href="assets/css/hsk-common.css">
+<link rel="stylesheet" href="assets/css/bai01.css">
+</head>
+<body>
+<a class="sr-only" href="#screen">Bỏ qua tới nội dung</a>
+<header class="top">
+  <div class="brand"><img src="Toan_khoa/mascot-chao.png" alt=""><div><b>Tiếng Trung Thư Mẫn</b><small>Bài 1 · <span class="zh" lang="zh-Hans">AI小语，你好！</span></small></div></div>
+  <span class="sp"></span>
+  <button class="tbtn" id="sfxbtn" aria-pressed="true" aria-label="Bật hoặc tắt âm hiệu ứng"><span aria-hidden="true">♪</span><span class="tl">Âm hiệu ứng: bật</span></button>
+  <button class="tbtn" id="vtoggle" aria-haspopup="dialog" aria-pressed="false" aria-label="Kiểm tra audio"><span aria-hidden="true">✓</span><span class="tl" aria-hidden="true">Kiểm tra audio</span><span class="ts" aria-hidden="true">Audio</span></button>
+</header>
+<div id="ribbon" hidden><span><b>Chế độ kiểm tra audio đang bật.</b> Nghe từng từ, từng câu và tô sáng dùng timestamp còn “Cần đối chiếu”.</span><button id="ribbonoff">Tắt chế độ kiểm tra</button></div>
+<nav class="route" aria-label="Bản đồ trạm: bấm một trạm để quay lại"><div class="rail" id="rail"><ol class="stations" id="stations"></ol></div></nav>
+<main id="screen" tabindex="-1"></main>
+<footer class="bar"><div class="bar-in"><button class="btn soft" id="prev"><span aria-hidden="true">‹</span> Trước</button><button class="bar-mid" id="barmid" data-menu aria-haspopup="dialog"></button><button class="btn primary" id="next">Tiếp</button></div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti" hidden aria-hidden="true"></canvas>
+<dialog id="dlg-menu" aria-label="Danh sách màn"></dialog>
+<dialog id="dlg-audio" aria-label="Kiểm tra audio"></dialog>
+<dialog id="dlg-done"></dialog>
+<noscript><p style="padding:24px">Bài học cần bật JavaScript để chạy.</p></noscript>
+<!-- Thứ tự: dữ liệu bài → lõi dùng chung → màn học của bài (cuối file gọi initShell) -->
+<script src="assets/js/bai01-data.js"></script>
+<script src="assets/js/hsk-core.js"></script>
+<script src="assets/js/bai01-screens.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 /* =====================================================================
    HSK – Tiếng Trung Thư Mẫn · lõi dùng chung cho cả khóa
    (audio, điều hướng/bản đồ trạm, tiện ích). Dữ liệu và màn học của từng bài
@@ -252,7 +252,7 @@ const idxOf = id => LIST.findIndex(s => s.id === id);
 function markDone(id) { if (!DONE.has(id)) { DONE.add(id); if (LIST.length) updateChrome(); } }
 
 function buildChrome() {
-  $('#stations').innerHTML = '<span class="train" id="train" aria-hidden="true"><img src="assets/img/panda-train.webp" alt="" draggable="false"></span>' + LIST.map((s, i) =>
+  $('#stations').innerHTML = '<span class="train" id="train" aria-hidden="true"><img src="assets/panda-train.webp" alt="" draggable="false"></span>' + LIST.map((s, i) =>
     '<li><button class="st" data-go="' + i + '" aria-label="Màn ' + (i + 1) + ': ' + s.name + '"><span class="dot">' + (i + 1) + '</span></button><em data-go="' + i + '">' + s.name + '</em></li>').join('');
 }
 function stState(i) { const d = DONE.has(LIST[i].id); return i === cur ? (d ? 'đang học, đã hoàn thành bài tập' : 'đang học') : d ? 'đã hoàn thành bài tập' : visited.has(i) ? 'đã xem' : 'chưa học'; }
@@ -351,3 +351,4 @@ function finishLesson() {
   const d = openDlg('dlg-done', '<div style="text-align:center"><img src="Toan_khoa/mascot-vui.png" alt="Gấu trúc mascot vui mừng" style="width:150px;margin:0 auto"><h2 style="font-size:26px;margin:6px 0">Bạn đã hoàn thành Bài 1!</h2><p class="muted">AI小语，你好！ Bạn đã học xong lời chào, cảm ơn và tạm biệt.</p><div class="row" style="justify-content:center;margin-top:16px"><button class="btn soft" data-go="0">Học lại từ đầu</button><button class="btn primary" data-close>Đóng</button></div></div>');
   d.setAttribute('aria-label', 'Hoàn thành bài');
 }
+

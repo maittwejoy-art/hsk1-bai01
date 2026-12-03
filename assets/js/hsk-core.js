@@ -252,7 +252,7 @@ const idxOf = id => LIST.findIndex(s => s.id === id);
 function markDone(id) { if (!DONE.has(id)) { DONE.add(id); if (LIST.length) updateChrome(); } }
 
 function buildChrome() {
-  $('#stations').innerHTML = '<span class="fillbar" id="fillbar"></span>' + LIST.map((s, i) =>
+  $('#stations').innerHTML = '<span class="train" id="train" aria-hidden="true"><img src="assets/img/panda-train.webp" alt="" draggable="false"></span>' + LIST.map((s, i) =>
     '<li><button class="st" data-go="' + i + '" aria-label="Màn ' + (i + 1) + ': ' + s.name + '"><span class="dot">' + (i + 1) + '</span></button><em data-go="' + i + '">' + s.name + '</em></li>').join('');
 }
 function stState(i) { const d = DONE.has(LIST[i].id); return i === cur ? (d ? 'đang học, đã hoàn thành bài tập' : 'đang học') : d ? 'đã hoàn thành bài tập' : visited.has(i) ? 'đã xem' : 'chưa học'; }

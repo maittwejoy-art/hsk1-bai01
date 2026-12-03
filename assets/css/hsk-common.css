@@ -85,16 +85,20 @@ body.hide-py .py{display:none}
 .route{max-width:1100px;margin:10px auto 16px;padding:4px 0 4px;background:var(--panel);border:2px solid rgba(138,156,108,.35);border-radius:20px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .rail{overflow-x:auto;overflow-y:hidden;padding:8px 14px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .rail::-webkit-scrollbar{display:none}
-.stations{list-style:none;margin:0;padding:0;display:flex;position:relative;min-width:1056px}
-.stations::before{content:"";position:absolute;left:calc(50% / var(--n,12));right:calc(50% / var(--n,12));top:19px;height:6px;border-radius:3px;background:rgba(106,74,150,.16)}
-.stations .fillbar{position:absolute;left:calc(50% / var(--n,12));top:19px;height:6px;border-radius:3px;background:var(--sage);transition:width .45s ease;width:calc(100% * var(--k,0) / var(--n,12))}
+.stations{list-style:none;margin:0;padding:72px 0 0;display:flex;position:relative;min-width:1056px}
+/* đường ray bằng ảnh (lặp liền mạch), nằm sau hàng ô, đi qua tâm hàng ô: tâm = 72 + 22 */
+.stations::before{content:"";position:absolute;left:0;right:0;top:79px;height:30px;background:url("../img/duong-ray.webp") 0 0/220px 30px repeat-x;pointer-events:none}
+.stations .fillbar{display:none}
+/* đầu tàu bằng ảnh: phần nhìn thấy căn giữa ga hiện tại, cách ô số >= 12px */
+.train{position:absolute;top:6px;left:calc(100% * (var(--k,0) + .5) / var(--n,12));width:68px;height:54px;margin-left:-34px;pointer-events:none;z-index:2;transition:left .7s cubic-bezier(.45,.05,.25,1)}
+.train img{display:block;width:100%;height:100%;object-fit:contain}
 .stations li{position:relative;display:flex;flex-direction:column;align-items:center;flex:1 1 0;min-width:0}
 .st{width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center;position:relative;z-index:1}
-.st .dot{width:36px;height:36px;border-radius:50%;border:3px solid var(--line);background:#fff;font-weight:700;font-size:15px;color:var(--mute);display:grid;place-items:center;position:relative;transition:transform .25s,background .25s}
-.st.seen .dot{background:var(--sage-l);border-color:var(--sage);color:var(--sage-d)}
-.st.done .dot{background:var(--sage-d);border-color:var(--sage-d);color:#fff}
-.st.done .dot::after{content:"✓";position:absolute;right:-7px;top:-7px;border-radius:50%;background:var(--gold);color:#3a2a05;font-size:11px;text-align:center;font-weight:800;border:2px solid #fff;box-sizing:content-box;width:14px;height:14px;line-height:14px}
-.st.cur .dot{background:var(--lilac-d);border-color:var(--lilac-d);color:#fff;transform:scale(1.14);box-shadow:0 0 0 5px rgba(183,155,214,.4)}
+.st .dot{width:40px;height:40px;border-radius:10px;background:url("../img/ga-vuong.webp") center/100% 100% no-repeat;font-weight:700;font-size:16px;line-height:1;color:var(--mute);display:grid;place-items:center;position:relative;transition:transform .25s,box-shadow .25s}
+.st.seen .dot{color:var(--sage-d)}
+.st.done .dot{color:var(--sage-d)}
+.st.done .dot::after{content:"✓";position:absolute;right:-7px;top:-7px;border-radius:50%;background:var(--sage-d);color:#fff;font-size:11px;text-align:center;font-weight:800;border:2px solid #fff;box-sizing:content-box;width:14px;height:14px;line-height:14px}
+.st.cur .dot{color:var(--lilac-d);transform:scale(1.1);box-shadow:0 0 0 4px var(--lilac-d)}
 .stations em{font-style:normal;font-size:var(--fs-station);font-weight:var(--fw-station);color:var(--mute);margin-top:6px;text-align:center;line-height:1.25;white-space:nowrap}  /* 6px + 4px khoảng trong nút 44px = 10px từ vòng tròn tới tên trạm */
 .stations em{cursor:pointer}
 .stations li.on em{color:var(--lilac-d);font-weight:var(--fw-station-cur)}
